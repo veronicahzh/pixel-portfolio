@@ -1,7 +1,7 @@
 import { loadImage } from "./assets.js";
 import { setupCanvas } from "./canvas.js";
 import { isColliding } from "./collision.js";
-import { setupInput, keys } from "./input.js";
+import { setupInput, keys, pressed } from "./input.js";
 import { createPlayer, drawPlayer, updatePlayer, getFeetBox } from "./player.js";
 import { loadTiledMap, lookupGid, drawTileLayer, drawObject } from "./tiled.js";
 
@@ -23,6 +23,8 @@ const catVariants = [
 ];
 const randomCat = loadImage(catVariants[Math.floor(Math.random() * catVariants.length)]);
 const promptImage = loadImage("desktop/ui/prompt_e.png");
+
+const desktopImage = loadImage("desktop/desktop_background.png");
 
 function imageFor(map, object) {
     const tile = lookupGid(map, object.gid);
@@ -105,10 +107,25 @@ async function start() {
     setupInput();
 
     let lastZone = null;
+    let openScreen = null;
     function gameLoop() {
-        updatePlayer(player, keys, boxes);
+        if (!openScreen) {
+            updatePlayer(player, keys, boxes);
+        }
 
         const nearby = findZone(player, zones);
+        if (pressed.interact && nearby && !openScreen) {
+            openScreen = nearby.name;
+        }
+        if (pressed.close) {
+            openScreen = null;
+        }
+
+        document.body.style.backgroundColor = openScreen === "desk" ? "#d98b7f" : "#9b7570";
+
+        pressed.interact = false;
+        pressed.close = false;
+        
         const name = nearby ? nearby.name : null;
         if (name !== lastZone) {
             console.log("now at: ", name);
@@ -118,10 +135,14 @@ async function start() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawRoom(map);
 
-        if (nearby) {
-            drawPrompt(player);
+        if (openScreen === "desk") {
+            ctx.drawImage(desktopImage, 0, 0);
         }
 
+        if (nearby && !openScreen) {
+            drawPrompt(player);
+        }
+        
         requestAnimationFrame(gameLoop);
     }
 

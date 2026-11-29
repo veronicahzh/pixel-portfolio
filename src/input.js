@@ -5,8 +5,20 @@ export const keys = {
     down: false
 };
 
+export const pressed = {
+    interact: false,
+    close: false
+};
+
 export function setupInput() {
     document.addEventListener("keydown", function(event) {
+        if (!event.repeat) {
+            if (event.key === "e" || event.key === "E") {
+                pressed.interact = true;
+            } else if (event.key === "Escape") {
+                pressed.close = true;
+            }
+        }
         updateKey(event.key, true);
     });
 
