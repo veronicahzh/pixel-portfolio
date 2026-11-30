@@ -1,0 +1,11 @@
+export const projects = [
+    { name: "Grade Calc", date: "2025-09", folder: "sky"},
+    { name: "ToneLens", date: "2025-11", folder: "purple"},
+    { name: "Cooked?", date: "2025-11", folder: "orange"},
+    { name: "Air Canvas", date: "2026-02", folder: "pink"},
+    { name: "Defuse or Lose", date: "2026-03", folder: "butter"},
+    { name: "InsightUBC", date: "2026-06", folder: "teal"},
+    { name: "Pix Portfolio", date: "2026-07", folder: "periwinkle"},
+    { name: "LCD Sim", date: "2026-10", folder: "sage"},
+    { name: "B2TB", date: "2026-11", folder: "blue"}
+]

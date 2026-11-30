@@ -1,6 +1,7 @@
 import { loadImage } from "./assets.js";
 import { setupCanvas } from "./canvas.js";
 import { isColliding } from "./collision.js";
+import { projects } from "./projects.js";
 import { setupInput, keys, pressed } from "./input.js";
 import { createPlayer, drawPlayer, updatePlayer, getFeetBox } from "./player.js";
 import { loadTiledMap, lookupGid, drawTileLayer, drawObject } from "./tiled.js";
@@ -25,6 +26,17 @@ const randomCat = loadImage(catVariants[Math.floor(Math.random() * catVariants.l
 const promptImage = loadImage("desktop/ui/prompt_e.png");
 
 const desktopImage = loadImage("desktop/desktop_background.png");
+const sortedProjects = [...projects].sort((a, b) => a.date.localeCompare(b.date));
+const projectIcons = sortedProjects.map((project) => ({
+    ...project,
+    image: loadImage(`desktop/icons/folder_${project.folder}.png`)
+}));
+
+const GRID_LEFT = 16; // left edge of 1st col
+const GRID_TOP = 26; // just below menu bar
+const CELL_WIDTH = 64; // space for 1 folder + label, side to side
+const CELL_HEIGHT = 46; // space for 1 folder + label, top to bottom
+const COLUMNS = 7; // 7 x 64 = 448 px
 
 function imageFor(map, object) {
     const tile = lookupGid(map, object.gid);
@@ -42,6 +54,30 @@ function drawObjectLayer(map, layer) {
     for (const object of objects) {
         drawObject(ctx, map, object, imageFor(map, object));
     }
+}
+
+function drawFolders(projectIcons) {
+    for (let i = 0; i < projectIcons.length; i++) {
+        const project = projectIcons[i];
+        const col = i % COLUMNS;
+        const row = Math.floor(i / COLUMNS);
+        const cellX = GRID_LEFT + col * CELL_WIDTH;
+        const cellY = GRID_TOP + row * CELL_HEIGHT;
+        const folderX = cellX + (CELL_WIDTH - project.image.width) / 2;
+        ctx.drawImage(project.image, folderX, cellY);
+        ctx.fillText(project.name, cellX + CELL_WIDTH / 2, cellY + 29);
+    }
+}
+
+function drawDesktop() {
+    ctx.drawImage(desktopImage, 0, 0);
+
+    ctx.fillStyle = "#4a3640";
+    ctx.font = "8px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+
+    drawFolders(projectIcons);
 }
 
 function drawRoom(map) {
@@ -136,7 +172,7 @@ async function start() {
         drawRoom(map);
 
         if (openScreen === "desk") {
-            ctx.drawImage(desktopImage, 0, 0);
+            drawDesktop();
         }
 
         if (nearby && !openScreen) {
