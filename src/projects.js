@@ -7,5 +7,6 @@ export const projects = [
     { name: "InsightUBC", date: "2026-06", folder: "teal"},
     { name: "Pix Portfolio", date: "2026-07", folder: "periwinkle"},
     { name: "LCD Sim", date: "2026-10", folder: "sage"},
+    { name: "HTC App Portal", date: "2026-10", folder: "rose"},
     { name: "B2TB", date: "2026-11", folder: "blue"}
 ]
