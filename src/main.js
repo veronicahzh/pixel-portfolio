@@ -56,16 +56,23 @@ function drawObjectLayer(map, layer) {
     }
 }
 
+function getFolderCell(i) {
+    const col = i % COLUMNS;
+    const row = Math.floor(i / COLUMNS);
+    return {
+        x: GRID_LEFT + col * CELL_WIDTH,
+        y: GRID_TOP + row * CELL_HEIGHT,
+        width: CELL_WIDTH,
+        height: CELL_HEIGHT
+    };
+}
+
 function drawFolders(projectIcons) {
     for (let i = 0; i < projectIcons.length; i++) {
         const project = projectIcons[i];
-        const col = i % COLUMNS;
-        const row = Math.floor(i / COLUMNS);
-        const cellX = GRID_LEFT + col * CELL_WIDTH;
-        const cellY = GRID_TOP + row * CELL_HEIGHT;
-        const folderX = cellX + (CELL_WIDTH - project.image.width) / 2;
-        ctx.drawImage(project.image, folderX, cellY);
-        ctx.fillText(project.name, cellX + CELL_WIDTH / 2, cellY + 29);
+        const cell = getFolderCell(i);
+        ctx.drawImage(project.image, cell.x + (cell.width - project.image.width) / 2, cell.y);
+        ctx.fillText(project.name, cell.x + cell.width / 2, cell.y + 29);
     }
 }
 
@@ -136,6 +143,17 @@ function drawPrompt(player) {
     ctx.drawImage(promptImage, x, y + bob);
 }
 
+function toCanvasPoint(event) {
+    const rect = canvas.getBoundingClientRect(); // how big screen is in px
+    const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+    const offsetX = (rect.width - canvas.width * scale) / 2;
+    const offsetY = (rect.height - canvas.height * scale) / 2;
+    return {
+        x: (event.clientX - rect.left - offsetX) / scale,
+        y: (event.clientY - rect.top - offsetY) / scale
+    };
+}
+
 async function start() {
     const map = await loadTiledMap("cozy_room.tmj");
     const boxes = getCollisionBoxes(map);
@@ -144,6 +162,12 @@ async function start() {
 
     let lastZone = null;
     let openScreen = null;
+    
+    let click = null;
+    canvas.addEventListener("click", (event) => {
+        click = toCanvasPoint(event);
+    });
+
     function gameLoop() {
         if (!openScreen) {
             updatePlayer(player, keys, boxes);
@@ -174,6 +198,11 @@ async function start() {
         if (openScreen === "desk") {
             drawDesktop();
         }
+
+        if (click && openScreen === "desk") {
+            console.log("clicked at", Math.round(click.x), Math.round(click.y));
+        }
+        click = null;
 
         if (nearby && !openScreen) {
             drawPrompt(player);
