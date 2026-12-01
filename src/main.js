@@ -26,6 +26,7 @@ const randomCat = loadImage(catVariants[Math.floor(Math.random() * catVariants.l
 const promptImage = loadImage("desktop/ui/prompt_e.png");
 
 const desktopImage = loadImage("desktop/desktop_background.png");
+const windowImage = loadImage("desktop/window_frame.png");
 const sortedProjects = [...projects].sort((a, b) => a.date.localeCompare(b.date));
 const projectIcons = sortedProjects.map((project) => ({
     ...project,
@@ -85,6 +86,17 @@ function drawDesktop() {
     ctx.textBaseline = "top";
 
     drawFolders(projectIcons);
+}
+
+function drawProjectWindow(project) {
+    const x = Math.round((canvas.width - windowImage.width) / 2);
+    const y = Math.round((canvas.height - windowImage.height) / 2);
+    ctx.drawImage(windowImage, x, y);
+    ctx.fillStyle = "#4a3640";
+    ctx.font = "8px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(project.name, x + windowImage.width / 2, y + 9);
 }
 
 function drawRoom(map) {
@@ -154,6 +166,16 @@ function toCanvasPoint(event) {
     };
 }
 
+function findClickedProject(point) {
+    const tap = { x: point.x, y: point.y, width: 1, height: 1 };
+    for (let i = 0; i < projectIcons.length; i++) {
+        if (isColliding(tap, getFolderCell(i))) {
+            return projectIcons[i];
+        }
+    }
+    return null;
+}
+
 async function start() {
     const map = await loadTiledMap("cozy_room.tmj");
     const boxes = getCollisionBoxes(map);
@@ -162,6 +184,8 @@ async function start() {
 
     let lastZone = null;
     let openScreen = null;
+
+    let openProject = null;
     
     let click = null;
     canvas.addEventListener("click", (event) => {
@@ -178,7 +202,11 @@ async function start() {
             openScreen = nearby.name;
         }
         if (pressed.close) {
-            openScreen = null;
+            if (openProject) {
+                openProject = null;
+            } else {
+                openScreen = null;
+            }
         }
 
         document.body.style.backgroundColor = openScreen === "desk" ? "#d98b7f" : "#9b7570";
@@ -197,10 +225,16 @@ async function start() {
 
         if (openScreen === "desk") {
             drawDesktop();
+            if (openProject) {
+                drawProjectWindow(openProject);
+            }
         }
 
-        if (click && openScreen === "desk") {
-            console.log("clicked at", Math.round(click.x), Math.round(click.y));
+        if (click && openScreen === "desk" && !openProject) {
+            const hit = findClickedProject(click);
+            if (hit) {
+                openProject = hit;
+            }
         }
         click = null;
 
