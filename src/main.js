@@ -68,6 +68,26 @@ function getFolderCell(i) {
     };
 }
 
+function getWindowRect() {
+    const width = windowImage.width;
+    const height = windowImage.height;
+    return {
+        x: Math.round((canvas.width - width) / 2),
+        y: Math.round((canvas.height - height) / 2),
+        width,
+        height
+    };
+}
+
+function getWindowButtons(win) {
+    const box = (cx) => ({ x: win.x + cx - 4, y: win.y + 3, width: 8, height: 8 });
+    return {
+        close: box(9),
+        minimize: box(18),
+        maximize: box(27)
+    };
+}
+
 function drawFolders(projectIcons) {
     for (let i = 0; i < projectIcons.length; i++) {
         const project = projectIcons[i];
@@ -89,14 +109,13 @@ function drawDesktop() {
 }
 
 function drawProjectWindow(project) {
-    const x = Math.round((canvas.width - windowImage.width) / 2);
-    const y = Math.round((canvas.height - windowImage.height) / 2);
-    ctx.drawImage(windowImage, x, y);
+    const win = getWindowRect();
+    ctx.drawImage(windowImage, win.x, win.y);
     ctx.fillStyle = "#4a3640";
     ctx.font = "8px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(project.name, x + windowImage.width / 2, y + 9);
+    ctx.fillText(project.name, win.x + windowImage.width / 2, win.y + 9);
 }
 
 function drawRoom(map) {
@@ -186,6 +205,7 @@ async function start() {
     let openScreen = null;
 
     let openProject = null;
+    let maximized = false;
     
     let click = null;
     canvas.addEventListener("click", (event) => {
@@ -230,7 +250,17 @@ async function start() {
             }
         }
 
-        if (click && openScreen === "desk" && !openProject) {
+        if (click && openProject) {
+            const tap = { x: click.x, y: click.y, width: 1, height: 1 };
+            const buttons = getWindowButtons(getWindowRect());
+
+            if (isColliding(tap, buttons.close) || isColliding(tap, buttons.minimize)) {
+                openProject = null;
+            } else if (isColliding(tap, buttons.maximize)) {
+                maximized = !maximized;
+                console.log("maximized:", maximized);
+            }
+        } else if (click && openScreen === "desk" && !openProject) {
             const hit = findClickedProject(click);
             if (hit) {
                 openProject = hit;
