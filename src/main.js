@@ -26,7 +26,6 @@ const randomCat = loadImage(catVariants[Math.floor(Math.random() * catVariants.l
 const promptImage = loadImage("desktop/ui/prompt_e.png");
 
 const desktopImage = loadImage("desktop/desktop_background.png");
-const windowImage = loadImage("desktop/window_frame.png");
 const sortedProjects = [...projects].sort((a, b) => a.date.localeCompare(b.date));
 const projectIcons = sortedProjects.map((project) => ({
     ...project,
@@ -38,6 +37,12 @@ const GRID_TOP = 26; // just below menu bar
 const CELL_WIDTH = 64; // space for 1 folder + label, side to side
 const CELL_HEIGHT = 46; // space for 1 folder + label, top to bottom
 const COLUMNS = 7; // 7 x 64 = 448 px
+
+const windowBody = loadImage("desktop/ui/window_9slice.png");
+const titleBar = loadImage("desktop/ui/titlebar_9slice.png");
+const closeButton = loadImage("desktop/ui/btn_close.png");
+const minButton = loadImage("desktop/ui/btn_min.png");
+const maxButton = loadImage("desktop/ui/btn_max.png");
 
 function imageFor(map, object) {
     const tile = lookupGid(map, object.gid);
@@ -68,9 +73,13 @@ function getFolderCell(i) {
     };
 }
 
-function getWindowRect() {
-    const width = windowImage.width;
-    const height = windowImage.height;
+function getWindowRect(maximized) {
+    if (maximized) {
+        // fill screen area blow menu bar, inside laptop bezel
+        return { x: 12, y: 22, width: 456, height: 190 };
+    }
+    const width = 220;
+    const height = 140;
     return {
         x: Math.round((canvas.width - width) / 2),
         y: Math.round((canvas.height - height) / 2),
@@ -108,14 +117,20 @@ function drawDesktop() {
     drawFolders(projectIcons);
 }
 
-function drawProjectWindow(project) {
-    const win = getWindowRect();
-    ctx.drawImage(windowImage, win.x, win.y);
+function drawProjectWindow(project, maximized) {
+    const win = getWindowRect(maximized);
+
+    drawNineSlice(windowBody, 6, win.x, win.y, win.width, win.height);
+    drawNineSlice(titleBar, 6, win.x, win.y, win.width, 14);
+    ctx.drawImage(closeButton, win.x + 6, win.y + 4);
+    ctx.drawImage(minButton, win.x + 15, win.y + 4);
+    ctx.drawImage(maxButton, win.x + 24, win.y + 4);
+
     ctx.fillStyle = "#4a3640";
     ctx.font = "8px monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(project.name, win.x + windowImage.width / 2, win.y + 9);
+    ctx.fillText(project.name, win.x + win.width / 2, win.y + 7);
 }
 
 function drawRoom(map) {
@@ -195,6 +210,31 @@ function findClickedProject(point) {
     return null;
 }
 
+// s = how many pixels in from each edge count as "corner" (slice value)
+function drawNineSlice(image, s, x, y, width, height) {
+    const imgw = image.width;
+    const imgh = image.height;
+    
+    // [src x, src w, dest x, dest w] for left, middle, right
+    const cols = [
+        [0, s, x, s],
+        [s, imgw - s * 2, x + s, width - s * 2],
+        [imgw - s, s, x + width - s, s]
+    ];
+
+    const rows = [
+        [0, s, y, s],
+        [s, imgh - 2 * s, y + s, height - 2 * s],
+        [imgh - s, s, y + height - s, s]
+    ];
+    
+    for (const [sx, sw, dx, dw] of cols) {
+        for (const [sy, sh, dy, dh] of rows) {
+            ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
+        }
+    }
+}
+
 async function start() {
     const map = await loadTiledMap("cozy_room.tmj");
     const boxes = getCollisionBoxes(map);
@@ -224,6 +264,7 @@ async function start() {
         if (pressed.close) {
             if (openProject) {
                 openProject = null;
+                maximized = false;
             } else {
                 openScreen = null;
             }
@@ -246,16 +287,17 @@ async function start() {
         if (openScreen === "desk") {
             drawDesktop();
             if (openProject) {
-                drawProjectWindow(openProject);
+                drawProjectWindow(openProject, maximized);
             }
         }
 
         if (click && openProject) {
             const tap = { x: click.x, y: click.y, width: 1, height: 1 };
-            const buttons = getWindowButtons(getWindowRect());
+            const buttons = getWindowButtons(getWindowRect(maximized));
 
             if (isColliding(tap, buttons.close) || isColliding(tap, buttons.minimize)) {
                 openProject = null;
+                maximized = false;
             } else if (isColliding(tap, buttons.maximize)) {
                 maximized = !maximized;
                 console.log("maximized:", maximized);
