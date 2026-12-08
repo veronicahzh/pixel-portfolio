@@ -9,6 +9,7 @@ import { loadTiledMap, lookupGid, drawTileLayer, drawObject } from "./tiled.js";
 const canvasSetup = setupCanvas("canvas");
 const canvas = canvasSetup.canvas;
 const ctx = canvasSetup.ctx;
+const contentBox = document.getElementById("window-content");
 
 ctx.imageSmoothingEnabled = false;
 
@@ -43,6 +44,57 @@ const titleBar = loadImage("desktop/ui/titlebar_9slice.png");
 const closeButton = loadImage("desktop/ui/btn_close.png");
 const minButton = loadImage("desktop/ui/btn_min.png");
 const maxButton = loadImage("desktop/ui/btn_max.png");
+
+function canvasRectToScreen(r) {
+    const rect = canvas.getBoundingClientRect();
+    const scale = Math.min(rect.width / canvas.width, rect.height / canvas.height);
+    const offsetX = (rect.width - canvas.width * scale) / 2;
+    const offsetY = (rect.height - canvas.height * scale) / 2;
+    return {
+        left: rect.left + offsetX + r.x * scale,
+        top: rect.top + offsetY + r.y * scale,
+        width: r.width * scale,
+        height: r.height * scale,
+        scale
+    };
+}
+
+function getContentRect(maximized) {
+    const win = getWindowRect(maximized);
+    return { x: win.x + 2, y: win.y + 15, width: win.width - 4, height: win.height - 17 };
+}
+
+let shownProject = null;
+
+function updateContentBox(project, maximized) {
+    if (!project) {
+        contentBox.style.display = "none";
+        shownProject = null;
+        return;
+    }
+
+    if (project !== shownProject) {
+        fillContent(project);
+        shownProject = project;
+    }
+
+    const s = canvasRectToScreen(getContentRect(maximized));
+    contentBox.style.display = "block";
+    contentBox.style.left = `${s.left}px`;
+    contentBox.style.top = `${s.top}px`;
+    contentBox.style.width = `${s.width}px`;
+    contentBox.style.height = `${s.height}px`;
+    contentBox.style.fontSize = `${6 * s.scale}px`;
+}
+
+function fillContent(project) {
+    contentBox.innerHTML = `
+        <p>${project.description || ""}</p>
+        <p><strong>Date:</strong> ${project.date}</p>
+        <p><strong>Tags:</strong> ${(project.tags || []).join(", ")}</p>
+        ${project.github ? `<p><a href="${project.github}" target="_blank">GitHub</a></p>` : ""}
+    `;
+}
 
 function imageFor(map, object) {
     const tile = lookupGid(map, object.gid);
@@ -313,7 +365,9 @@ async function start() {
         if (nearby && !openScreen) {
             drawPrompt(player);
         }
-        
+
+        updateContentBox(openScreen === "desk" ? openProject : null, maximized);
+
         requestAnimationFrame(gameLoop);
     }
 

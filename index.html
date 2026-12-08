@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Canvas test</title>
+    <title>Pixel Portfolio</title>
     <style>
         body {
             margin: 0;
@@ -21,10 +21,21 @@
             object-fit: contain;
             image-rendering: pixelated;
         }
+
+        #window-content {
+            position: absolute;
+            display: none;
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding: 6px;
+            color: #4a3640;
+            font-family: monospace;
+        }
     </style>
     <script type="module" src="src/main.js"></script>
 </head>
 <body>
     <canvas id="canvas" width="480" height="224"></canvas>
+    <div id="window-content"></div>
 </body>
 </html>
