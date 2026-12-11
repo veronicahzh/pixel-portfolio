@@ -84,7 +84,7 @@ function updateContentBox(project, maximized) {
     contentBox.style.top = `${s.top}px`;
     contentBox.style.width = `${s.width}px`;
     contentBox.style.height = `${s.height}px`;
-    contentBox.style.fontSize = `${6 * s.scale}px`;
+    contentBox.style.fontSize = `${Math.round(8 * s.scale)}px`;
 }
 
 function fillContent(project) {
@@ -149,12 +149,27 @@ function getWindowButtons(win) {
     };
 }
 
+// Draws text centered on centerX with its glyph tops at `top`, snapped to whole
+// pixels. Centering odd-width text lands on a half pixel and blurs pixel fonts,
+// so we left-align from a rounded x instead.
+function drawPixelText(text, centerX, top) {
+    const m = ctx.measureText(text);
+    const x = Math.round(centerX - m.width / 2);
+    const y = Math.round(top + m.actualBoundingBoxAscent);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(text, x, y);
+}
+
+const LABEL_GAP = 3; // px between folder icon and its label
+
 function drawFolders(projectIcons) {
     for (let i = 0; i < projectIcons.length; i++) {
         const project = projectIcons[i];
         const cell = getFolderCell(i);
         ctx.drawImage(project.image, cell.x + (cell.width - project.image.width) / 2, cell.y);
-        ctx.fillText(project.name, cell.x + cell.width / 2, cell.y + 29);
+        const labelTop = cell.y + project.image.height + LABEL_GAP;
+        drawPixelText(project.name, cell.x + cell.width / 2, labelTop);
     }
 }
 
@@ -162,9 +177,7 @@ function drawDesktop() {
     ctx.drawImage(desktopImage, 0, 0);
 
     ctx.fillStyle = "#4a3640";
-    ctx.font = "8px monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
+    ctx.font = "8px Minecraftia, monospace";
 
     drawFolders(projectIcons);
 }
@@ -179,10 +192,10 @@ function drawProjectWindow(project, maximized) {
     ctx.drawImage(maxButton, win.x + 24, win.y + 4);
 
     ctx.fillStyle = "#4a3640";
-    ctx.font = "8px monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(project.name, win.x + win.width / 2, win.y + 7);
+    ctx.font = "8px Minecraftia, monospace";
+    const titleHeight = ctx.measureText(project.name).actualBoundingBoxAscent;
+    const TITLE_NUDGE = 1; // extra px down so the title sits visually centered in the bar
+    drawPixelText(project.name, win.x + win.width / 2, win.y + (14 - titleHeight) / 2 + TITLE_NUDGE);
 }
 
 function drawRoom(map) {
@@ -288,6 +301,7 @@ function drawNineSlice(image, s, x, y, width, height) {
 }
 
 async function start() {
+    await document.fonts.load("8px 'Minecraftia'");
     const map = await loadTiledMap("cozy_room.tmj");
     const boxes = getCollisionBoxes(map);
     const zones = getInteractionZones(map);
