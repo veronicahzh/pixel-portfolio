@@ -31,10 +31,30 @@
             display: none;
             overflow-y: auto;
             box-sizing: border-box;
-            padding: 6px;
+            font-size: 16px;
+            line-height: 1.5;
+            padding: 10px 14px;
             color: #4a3640;
-            font-family: "Minecraftia", monospace;
+            font-family: "Minecraftia", sans-monospace;
             -webkit-font-smoothing: none;
+        }
+
+        #window-content p {
+            margin: 0 0 8px;
+            font-family: "Monocraft", monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @font-face {
+            font-family: "Monocraft";
+            src: url("fonts/minecraftia/Monocraft-ttf/Monocraft.ttf");
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: "Monocraft";
+            src: url("fonts/minecraftia/Monocraft-ttf/weights/Monocraft-Bold.ttf");
+            font-weight: 700;
         }
     </style>
     <script type="module" src="src/main.js"></script>

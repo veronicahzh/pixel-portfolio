@@ -9,7 +9,7 @@ export const projects = [
         tags: ["Python", "OpenCV", "MediaPipe"],
         github: "https://github.com/veronicahzh/Air-Canvas"
     },
-    { name: "Defuse or Lose", date: "2026-03", folder: "butter"},
+    { name: "Defuse!", date: "2026-03", folder: "butter"},
     { name: "InsightUBC", date: "2026-06", folder: "teal"},
     { name: "Pix Portfolio", date: "2026-07", folder: "periwinkle"},
     { name: "LCD Sim", date: "2026-10", folder: "sage"},

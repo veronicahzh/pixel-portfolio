@@ -84,7 +84,6 @@ function updateContentBox(project, maximized) {
     contentBox.style.top = `${s.top}px`;
     contentBox.style.width = `${s.width}px`;
     contentBox.style.height = `${s.height}px`;
-    contentBox.style.fontSize = `${Math.round(8 * s.scale)}px`;
 }
 
 function fillContent(project) {
