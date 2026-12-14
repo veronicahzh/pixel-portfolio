@@ -214,6 +214,9 @@ function drawFolders(projectIcons) {
 const FONT_TOGGLE = { x: 398, y: 10, width: 19, height: 9 };
 const FONT_STORAGE_KEY = "readableFont";
 
+// heart + "VERONICA" at the left of the menu bar
+const HOME_BUTTON = { x: 12, y: 9, width: 50, height: 11 };
+
 let readableFont = false;
 try {
     readableFont = localStorage.getItem(FONT_STORAGE_KEY) === "true";
@@ -434,6 +437,14 @@ async function start() {
 
         if (click && openScreen === "desk" && isColliding({ x: click.x, y: click.y, width: 1, height: 1 }, FONT_TOGGLE)) {
             toggleReadableFont();
+            click = null;
+        }
+
+        // the heart + VERONICA in the menu bar leaves the desk, back to the room
+        if (click && openScreen === "desk" && isColliding({ x: click.x, y: click.y, width: 1, height: 1 }, HOME_BUTTON)) {
+            openScreen = null;
+            openProject = null;
+            maximized = false;
             click = null;
         }
 
