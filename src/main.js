@@ -130,6 +130,7 @@ function fillContent(project, maximized) {
         ${project.devpost ? `<p><a href="${project.devpost}" target="_blank">Devpost</a></p>` : ""}
         ${project.live ? `<p><a href="${project.live}" target="_blank">Live site</a></p>` : ""}
         ${maximized ? renderDetails(project) : ""}
+        ${!maximized && project.details ? `<p class="expand-hint">Expand the window to see more!</p>` : ""}
     `;
 }
 
@@ -243,7 +244,7 @@ function drawFontToggle() {
     ctx.fillStyle = readableFont ? light : dark;
     ctx.font = "8px Minecraftia, monospace";
     const ascent = ctx.measureText("Aa").actualBoundingBoxAscent;
-    const AA_NUDGE = 2; // extra px down so the letters sit visually centered in the pill
+    const AA_NUDGE = 2;
     drawPixelText("Aa", t.x + t.width / 2, t.y + Math.round((t.height - ascent) / 2) + AA_NUDGE);
 }
 
