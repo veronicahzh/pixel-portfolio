@@ -65,7 +65,6 @@ function getContentRect(maximized) {
 }
 
 let shownProject = null;
-let shownMaximized = false;
 
 function updateContentBox(project, maximized) {
     if (!project) {
@@ -74,10 +73,9 @@ function updateContentBox(project, maximized) {
         return;
     }
 
-    if (project !== shownProject || maximized !== shownMaximized) {
-        fillContent(project, maximized);
+    if (project !== shownProject) {
+        fillContent(project);
         shownProject = project;
-        shownMaximized = maximized;
         contentBox.scrollTop = 0;
     }
 
@@ -121,16 +119,16 @@ function renderDetails(project) {
     `).join("");
 }
 
-function fillContent(project, maximized) {
+function fillContent(project) {
     contentBox.innerHTML = `
+        ${project.badge ? `<p class="badge">${project.badge}</p>` : ""}
         <p>${project.description || ""}</p>
         <p><strong>Date:</strong> ${project.date}</p>
         <p><strong>Tags:</strong> ${(project.tags || []).join(", ")}</p>
         ${project.github ? `<p><a href="${project.github}" target="_blank">GitHub</a></p>` : ""}
         ${project.devpost ? `<p><a href="${project.devpost}" target="_blank">Devpost</a></p>` : ""}
         ${project.live ? `<p><a href="${project.live}" target="_blank">Live site</a></p>` : ""}
-        ${maximized ? renderDetails(project) : ""}
-        ${!maximized && project.details ? `<p class="expand-hint">Expand the window to see more!</p>` : ""}
+        ${renderDetails(project)}
     `;
 }
 
@@ -207,7 +205,7 @@ function drawFolders(projectIcons) {
         const cell = getFolderCell(i);
         ctx.drawImage(project.image, cell.x + (cell.width - project.image.width) / 2, cell.y);
         const labelTop = cell.y + project.image.height + LABEL_GAP;
-        drawPixelText(project.name, cell.x + cell.width / 2, labelTop);
+        drawPixelText(project.label || project.name, cell.x + cell.width / 2, labelTop);
     }
 }
 
@@ -385,7 +383,6 @@ async function start() {
     const zones = getInteractionZones(map);
     setupInput();
 
-    let lastZone = null;
     let openScreen = null;
 
     let openProject = null;
@@ -418,12 +415,6 @@ async function start() {
 
         pressed.interact = false;
         pressed.close = false;
-        
-        const name = nearby ? nearby.name : null;
-        if (name !== lastZone) {
-            console.log("now at: ", name);
-            lastZone = name;
-        }
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawRoom(map);
@@ -450,14 +441,20 @@ async function start() {
 
         if (click && openProject) {
             const tap = { x: click.x, y: click.y, width: 1, height: 1 };
-            const buttons = getWindowButtons(getWindowRect(maximized));
+            const win = getWindowRect(maximized);
+            const buttons = getWindowButtons(win);
 
             if (isColliding(tap, buttons.close) || isColliding(tap, buttons.minimize)) {
                 openProject = null;
                 maximized = false;
             } else if (isColliding(tap, buttons.maximize)) {
                 maximized = !maximized;
-                console.log("maximized:", maximized);
+            } else if (!isColliding(tap, win)) {
+                // a folder outside the window switches to that project, keeping the window size
+                const hit = findClickedProject(click);
+                if (hit) {
+                    openProject = hit;
+                }
             }
         } else if (click && openScreen === "desk" && !openProject) {
             const hit = findClickedProject(click);

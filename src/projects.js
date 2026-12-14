@@ -56,6 +56,7 @@ export const projects = [
         ]
     },
     { name: "ToneLens",
+        badge: "HackCamp 2025 · Finalist",
         date: "2025-11",
         folder: "purple",
         description: "Context-aware tone analysis for digital conversations using Gemini AI, screenshot processing, and accessible UI.",
@@ -106,7 +107,9 @@ export const projects = [
             }
         ]
     },
-    { name: "Cooked?",
+    { name: "How Cooked Are You?",
+        label: "Cooked?",
+        badge: "Honourable Mention · WiCS Vibecode-a-thon 2025",
         date: "2025-11",
         folder: "orange",
         description: "Study planner that rates your upcoming workload and generates a study schedule you can export to your calendar.",
@@ -235,7 +238,9 @@ export const projects = [
             }
         ]
     },
-    { name: "Defuse!",
+    { name: "Defuse or Lose",
+        label: "Defuse!",
+        badge: "cmd-f 2026",
         date: "2026-03",
         folder: "butter",
         description: "Cross-platform multiplayer bomb-defusal game centered on communication, custom player roles, and teamwork.",
