@@ -65,6 +65,7 @@ function getContentRect(maximized) {
 }
 
 let shownProject = null;
+let shownMaximized = false;
 
 function updateContentBox(project, maximized) {
     if (!project) {
@@ -73,9 +74,11 @@ function updateContentBox(project, maximized) {
         return;
     }
 
-    if (project !== shownProject) {
-        fillContent(project);
+    if (project !== shownProject || maximized !== shownMaximized) {
+        fillContent(project, maximized);
         shownProject = project;
+        shownMaximized = maximized;
+        contentBox.scrollTop = 0;
     }
 
     const s = canvasRectToScreen(getContentRect(maximized));
@@ -86,12 +89,47 @@ function updateContentBox(project, maximized) {
     contentBox.style.height = `${s.height}px`;
 }
 
-function fillContent(project) {
+
+function escapeAttr(text) {
+    return text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+}
+
+function renderFigure(shot) {
+    return `
+        <figure class="shot">
+            <img src="${shot.image}" alt="${escapeAttr(shot.alt || "")}" loading="lazy">
+            ${shot.caption ? `<figcaption>${shot.caption}</figcaption>` : ""}
+        </figure>
+    `;
+}
+
+// content items are in page order: a string is a paragraph, {image} is one
+// screenshot, and {row} is a group of screenshots shown side by side
+function renderItem(item) {
+    if (typeof item === "string") return `<p>${item}</p>`;
+    if (item.row) {
+        return `<div class="shot-row${item.phones ? " phones" : ""}">${item.row.map(renderFigure).join("")}</div>`;
+    }
+    return renderFigure(item);
+}
+
+function renderDetails(project) {
+    const cover = project.cover ? renderFigure(project.cover) : "";
+    return cover + (project.details || []).map((section) => `
+        <h2>${section.heading}</h2>
+        ${section.content.map(renderItem).join("")}
+    `).join("");
+}
+
+function fillContent(project, maximized) {
     contentBox.innerHTML = `
         <p>${project.description || ""}</p>
         <p><strong>Date:</strong> ${project.date}</p>
         <p><strong>Tags:</strong> ${(project.tags || []).join(", ")}</p>
         ${project.github ? `<p><a href="${project.github}" target="_blank">GitHub</a></p>` : ""}
+        ${project.devpost ? `<p><a href="${project.devpost}" target="_blank">Devpost</a></p>` : ""}
+        ${project.live ? `<p><a href="${project.live}" target="_blank">Live site</a></p>` : ""}
+        ${maximized ? renderDetails(project) : ""}
     `;
 }
 

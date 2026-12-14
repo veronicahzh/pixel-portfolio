@@ -46,6 +46,68 @@
             line-height: 1.6;
         }
 
+        #window-content h2 {
+            margin: 16px 0 6px;
+            font-family: "Monocraft", monospace;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        #window-content code {
+            font-family: "Monocraft", monospace;
+        }
+
+        #window-content .shot {
+            margin: 4px auto 14px;
+            padding: 0 12%;
+        }
+
+        #window-content .shot img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            max-height: 40vh;
+            width: auto;
+            height: auto;
+            border-radius: 4px;
+            image-rendering: auto;
+        }
+
+        #window-content .shot figcaption {
+            margin-top: 4px;
+            font-family: "Monocraft", monospace;
+            font-size: 12px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        #window-content .shot-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: flex-start;
+            margin: 4px 12% 14px;
+        }
+
+        #window-content .shot-row .shot {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+        }
+
+        #window-content .shot-row .shot img {
+            max-height: 30vh;
+        }
+
+        #window-content .shot-row.phones {
+            justify-content: center;
+        }
+
+        #window-content .shot-row.phones .shot {
+            flex: 0 1 160px;
+        }
+
         @font-face {
             font-family: "Monocraft";
             src: url("fonts/minecraftia/Monocraft-ttf/Monocraft.ttf");
