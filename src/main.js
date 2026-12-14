@@ -210,6 +210,43 @@ function drawFolders(projectIcons) {
     }
 }
 
+const FONT_TOGGLE = { x: 398, y: 10, width: 19, height: 9 };
+const FONT_STORAGE_KEY = "readableFont";
+
+let readableFont = false;
+try {
+    readableFont = localStorage.getItem(FONT_STORAGE_KEY) === "true";
+} catch (e) {}
+document.body.classList.toggle("readable-font", readableFont);
+
+function toggleReadableFont() {
+    readableFont = !readableFont;
+    document.body.classList.toggle("readable-font", readableFont);
+    try {
+        localStorage.setItem(FONT_STORAGE_KEY, String(readableFont));
+    } catch (e) {}
+}
+
+function drawFontToggle() {
+    const t = FONT_TOGGLE;
+    const dark = "#4a3640";
+    const light = "#fdf7f0";
+
+    ctx.fillStyle = dark;
+    ctx.fillRect(t.x + 1, t.y, t.width - 2, t.height);
+    ctx.fillRect(t.x, t.y + 1, t.width, t.height - 2);
+    if (!readableFont) {
+        ctx.fillStyle = light;
+        ctx.fillRect(t.x + 1, t.y + 1, t.width - 2, t.height - 2);
+    }
+
+    ctx.fillStyle = readableFont ? light : dark;
+    ctx.font = "8px Minecraftia, monospace";
+    const ascent = ctx.measureText("Aa").actualBoundingBoxAscent;
+    const AA_NUDGE = 2; // extra px down so the letters sit visually centered in the pill
+    drawPixelText("Aa", t.x + t.width / 2, t.y + Math.round((t.height - ascent) / 2) + AA_NUDGE);
+}
+
 function drawDesktop() {
     ctx.drawImage(desktopImage, 0, 0);
 
@@ -217,6 +254,7 @@ function drawDesktop() {
     ctx.font = "8px Minecraftia, monospace";
 
     drawFolders(projectIcons);
+    drawFontToggle();
 }
 
 function drawProjectWindow(project, maximized) {
@@ -245,7 +283,6 @@ function drawRoom(map) {
             drawObjectLayer(map, layer);
         }
 
-        // the player walks in front of the furniture, under the lights
         if (layer.name === "furniture") {
             drawPlayer(ctx, player);
         }
@@ -392,6 +429,11 @@ async function start() {
             if (openProject) {
                 drawProjectWindow(openProject, maximized);
             }
+        }
+
+        if (click && openScreen === "desk" && isColliding({ x: click.x, y: click.y, width: 1, height: 1 }, FONT_TOGGLE)) {
+            toggleReadableFont();
+            click = null;
         }
 
         if (click && openProject) {
