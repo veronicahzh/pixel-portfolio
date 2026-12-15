@@ -252,7 +252,7 @@
          "name":"furniture",
          "objects":[
                 {
-                 "gid":83,
+                 "gid":89,
                  "height":80,
                  "id":14,
                  "name":"desk2",
@@ -265,7 +265,7 @@
                  "y":107
                 }, 
                 {
-                 "gid":78,
+                 "gid":84,
                  "height":64,
                  "id":15,
                  "name":"bookshelf2",
@@ -278,7 +278,7 @@
                  "y":84
                 }, 
                 {
-                 "gid":82,
+                 "gid":88,
                  "height":48,
                  "id":16,
                  "name":"phone_desk3",
@@ -291,7 +291,7 @@
                  "y":204
                 }, 
                 {
-                 "gid":80,
+                 "gid":86,
                  "height":48,
                  "id":17,
                  "name":"resume_desk2",
@@ -445,6 +445,69 @@
                  "width":18,
                  "x":103.961679576029,
                  "y":205.146351406441
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":10,
+         "name":"signs",
+         "objects":[
+                {
+                 "gid":74,
+                 "height":19,
+                 "id":70,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":41,
+                 "x":361,
+                 "y":20
+                }, 
+                {
+                 "gid":76,
+                 "height":19,
+                 "id":72,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":59,
+                 "x":55,
+                 "y":20
+                }, 
+                {
+                 "gid":78,
+                 "height":15,
+                 "id":73,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":51,
+                 "x":41,
+                 "y":208
+                }, 
+                {
+                 "gid":79,
+                 "height":15,
+                 "id":74,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":49,
+                 "x":389,
+                 "y":208
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -774,8 +837,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":9,
- "nextobjectid":68,
+ "nextlayerid":11,
+ "nextobjectid":75,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -790,7 +853,7 @@
          "source":"cozy\/cozy_props.tsx"
         }, 
         {
-         "firstgid":74,
+         "firstgid":80,
          "source":"furniture.tsx"
         }],
  "tilewidth":16,

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.12.2" name="cozy_props" tilewidth="124" tileheight="70" tilecount="25" columns="0">
+<tileset version="1.10" tiledversion="1.12.2" name="cozy_props" tilewidth="124" tileheight="70" tilecount="31" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="0">
   <image source="props/cat_bed.png" width="30" height="20"/>
@@ -75,5 +75,23 @@
  </tile>
  <tile id="24">
   <image source="props/window.png" width="38" height="27"/>
+ </tile>
+ <tile id="25">
+  <image source="props/sign_about.png" width="41" height="19"/>
+ </tile>
+ <tile id="26">
+  <image source="props/sign_contact.png" width="51" height="19"/>
+ </tile>
+ <tile id="27">
+  <image source="props/sign_projects.png" width="59" height="19"/>
+ </tile>
+ <tile id="28">
+  <image source="props/sign_resume.png" width="49" height="19"/>
+ </tile>
+ <tile id="29">
+  <image source="props/plaque_contact.png" width="51" height="15"/>
+ </tile>
+ <tile id="30">
+  <image source="props/plaque_resume.png" width="49" height="15"/>
  </tile>
 </tileset>
