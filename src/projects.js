@@ -324,5 +324,89 @@ export const projects = [
     { name: "Pix Portfolio", date: "2026-07", folder: "periwinkle"},
     { name: "LCD Sim", date: "2026-10", folder: "sage"},
     { name: "HTC App Portal", date: "2026-10", folder: "rose"},
-    { name: "B2TB", date: "2026-11", folder: "blue"}
+    { name: "Back to the Bot",
+        label: "B2TB",
+        // badge: "HACKATHON NAME 2026",
+        date: "2026-11",
+        folder: "blue",
+        description: "Retro-themed agent harness where coding bots from 1085, 1885, 1999 and 2248 chat in their era's voice while doing real work on your files.",
+        tags: ["Node.js", "JavaScript", "Claude Code", "Codex CLI", "Canvas"],
+        github: "https://github.com/veronicahzh/back-to-the-bot",
+        cover: {
+            "image": "project_images/back-to-the-bot.webp",
+            "alt": "Back to the Bot chat screen in the 1885 era, with Deputy Rivets greeting the user above a pixel-art saloon and bank"
+        },
+        details: [
+            {
+                "heading": "Overview",
+                "content": [
+                    "The theme for this hackathon was Back to the Future, and none of us had actually seen the movie. So we used the project as an excuse to learn about the franchise, and what we learned ended up shaping the whole app. We even hid a few easter eggs for fans.",
+                    "The idea came from a simple what if: what if you could travel back in time and get help from a coding assistant that only knows what people knew in that year? That became Back to the Bot, a retro chat app where each bot fully plays its era but still does real coding work on your files."
+                ]
+            },
+            {
+                "heading": "What It Does",
+                "content": [
+                    "Back to the Bot runs on your own machine. You chat in the browser with a bot from one of four eras: a Song Dynasty scholar in 1085, a cowboy robot deputy in 1885, a Y2K bot in 1999, or a curator from the Orbital Age in 2248. Behind the scenes, each one is a real coding agent powered by your existing Claude or ChatGPT subscription through the official Claude Code and Codex CLIs.",
+                    {
+                        "row": [
+                            {
+                                "image": "project_images/back-to-the-bot-1999.webp",
+                                "alt": "Rollover, the 1999 bot, answering whether a computer will survive New Year's Eve with a Y2K survival checklist over falling green characters",
+                                "caption": "1999: Rollover is nervous about Y2K."
+                            },
+                            {
+                                "image": "project_images/back-to-the-bot-2248.webp",
+                                "alt": "Curator Vellum, the 2248 bot, describing smartphones as specimens from the Hall of Early Machines over a starfield with rocket ships",
+                                "caption": "2248: Curator Vellum treats smartphones as museum pieces."
+                            }
+                        ],
+                        "phones": false
+                    },
+                    "Each bot only knows what was known in its year. Ask the 1885 deputy about aeroplanes and he has never heard of one, but he will still edit your files, treating your code like a time traveller's strange contraption. Every era has its own palette, its own thinking indicator, and its own animated pixel-art backdrop, from banners waving along the Great Wall to rocket ships crossing a starfield. In 1085, the whole app switches to Traditional Chinese and the conversation is laid out like a classical book, in vertical columns read right to left.",
+                    {
+                        "image": "project_images/back-to-the-bot-1885.webp",
+                        "alt": "Deputy Rivets, the 1885 bot, saying he has never heard of an aeroplane, then writing and testing fizzbuzz.js, in front of a pixel-art saloon",
+                        "caption": "1885: Deputy Rivets has never heard of an aeroplane, but he still writes and tests fizzbuzz.js."
+                    },
+                    {
+                        "image": "project_images/back-to-the-bot-1085.webp",
+                        "alt": "The 1085 Song Dynasty era in Traditional Chinese, with the conversation in vertical columns read right to left over the Great Wall, where 文機先生 explains a sum.js function",
+                        "caption": "1085: 文機先生 has never heard of a telephone, and writes sum.js in vertical columns."
+                    },
+                    "Turning the time dial plays a portal transition that pulls the old era's bot into a swirl and spits the new one back out. The app even opens on a fake modern chat page that starts shaking, climbs a pixel speedometer to 88 mph, and drives a time car into a portal. And if you stay long enough, the screen glitches and the bot offers you a way home through Back to the Road, a small arcade runner hidden inside the chat.",
+                    {
+                        "image": "project_images/back-to-the-bot-intro.webp",
+                        "alt": "Animation: typing hi into a fake modern chat page, which shakes, climbs a pixel speedometer to 88 mph, and sends a time car into a portal that opens on the 1085 era",
+                        "caption": "The opening: a fake chat page, 88 mph, and a portal to 1085."
+                    },
+                    {
+                        "image": "project_images/back-to-the-bot-minigame.webp",
+                        "alt": "Animation: the screen glitches and the 1085 bot offers a ride home, then Back to the Road plays until the car hits 88 mph and warps the chat to 1885",
+                        "caption": "Back to the Road: reach 88 mph to warp to the next era."
+                    }
+                ]
+            },
+            {
+                "heading": "Keeping the Agents in Check",
+                "content": [
+                    "Since the bots can actually write files, we could not treat this like a normal chatbot. The harness never handles logins or tokens itself. It drives the official CLIs, which own your subscription sign-in, and removes API key variables from the agent's environment so nothing leaks through by accident.",
+                    "The server only listens on your own machine and rejects requests from other hosts and other websites. Claude is confined to a single workspace folder with no shell access, and Codex runs in its sandbox, where it can only write inside that folder and has its web, connector, and browser tools switched off. The goal was for the agents to feel powerful inside the app without being able to reach anything you did not hand them."
+                ]
+            },
+            {
+                "heading": "Two Hours, Again",
+                "content": [
+                    "Like How Cooked Are You?, we had two hours total, idea included. We wanted to deliver something that felt genuinely cool, and our ideas were ambitious: four full eras, portal animations, a decoy welcome screen, and a hidden minigame. The clock made that really hard.",
+                    "The biggest surprise was how much of our time went to waiting. The AI often took a long time to think, and every round of prompting and checking the result ate minutes we did not have. To keep moving, we generated our visual assets with ChatGPT instead of drawing them, and we had to decide quickly which ideas were worth the wait and which ones to let go."
+                ]
+            },
+            {
+                "heading": "What I Took Away",
+                "content": [
+                    "In a two hour build with AI, the bottleneck is not typing code, it is waiting on the model and deciding what to ask for next. Clear, specific prompts saved us far more time than fast ones. I also came away proud of the concept itself. Even under that much pressure, a fun idea with a strong theme carried the whole project."
+                ]
+            }
+        ]
+    }
 ]
