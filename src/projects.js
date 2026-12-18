@@ -326,7 +326,7 @@ export const projects = [
     { name: "HTC App Portal", date: "2026-10", folder: "rose"},
     { name: "Back to the Bot",
         label: "B2TB",
-        // badge: "HACKATHON NAME 2026",
+        badge: "Runner Up · WiCS Vibecode-a-thon 2026",
         date: "2026-11",
         folder: "blue",
         description: "Retro-themed agent harness where coding bots from 1085, 1885, 1999 and 2248 chat in their era's voice while doing real work on your files.",
